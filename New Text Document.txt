@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shop | LuxeDesign</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">LuxeDesign</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+    </nav>
+</header>
+
+<section class="products">
+    <h2>All Products</h2>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="ErgoChair.jpg">
+            <h3>ErgoChair Pro</h3>
+            <p>₹24,999</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="MechKeychron.jpg">
+            <h3>Mech Keychron</h3>
+            <p>₹12,499</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="OakMonitorStand.jpg">
+            <h3>Oak Monitor Stand</h3>
+            <p>₹6,999</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="LuminaLamp.jpg">
+            <h3>Lumina Lamp</h3>
+            <p>₹4,999</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

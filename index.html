@@ -14,7 +14,8 @@
 
     <div class="logo"> LuxeDesign</div></div>
     <nav>
-        <a>Shop</a>
+        <a href="#" onclick="goToShop(event)">Shop</a>
+
         <a>About</a>
         <a>Support</a>
     </nav>
@@ -73,7 +74,7 @@
 </section>
 
 
-<section class="products">
+<section class="products" id="shop">
     <div class="products-header">
         <h2>Featured Products</h2>
         <a>View all →</a>
@@ -82,25 +83,37 @@
     <div class="product-grid">
         <div class="product-card">
             <img src="ErgoChair.jpg" height = "89%">
-            <h3>ErgoChair Pro</h3>
+            <h3>ErgoChair Pro</h3></br>
+	    <button class="btn primary">Shop Now</button>
         </div>
 
         <div class="product-card">
             <img src="MechKeychron.jpg">
-            <h3>Mech Keychron</h3>
+            <h3>Mech Keychron</h3></br></br>
+	    <button class="btn primary">Shop Now</button>
         </div>
 
         <div class="product-card">
             <img src="OakMonitorStand.jpg">
-            <h3>Oak Monitor Stand</h3>
+            <h3>Oak Monitor Stand</h3></br></br>
+    	    <button class="btn primary">Shop Now</button>
         </div>
 
         <div class="product-card">
             <img src="LuminaLamp.jpg">
-            <h3>Lumina Lamp</h3>
+            <h3>Lumina Lamp</h3></br></br>
+	    <button class="btn primary">Shop Now</button>
         </div>
     </div>
 </section>
+<script>
+function goToShop(event) {
+    event.preventDefault();
+    document.getElementById("shop").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
 
 </body>
 </html>
