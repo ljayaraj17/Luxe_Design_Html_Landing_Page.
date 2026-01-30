@@ -211,3 +211,76 @@ body {
     border-radius: 12px;
     margin-bottom: 12px;
 }
+
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    display: none;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    animation: slideUp 0.3s ease;
+    z-index: 1000;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.chat-header {
+    background: #111;
+    color: #fff;
+    padding: 12px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.close-chat {
+    cursor: pointer;
+}
+
+.chat-body {
+    padding: 12px;
+    height: 280px;
+    overflow-y: auto;
+}
+
+.bot-msg, .user-msg {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    max-width: 85%;
+}
+
+.bot-msg {
+    background: #f1f1f1;
+}
+
+.user-msg {
+    background: #111;
+    color: white;
+    margin-left: auto;
+}
+
+.options button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: #eee;
+    cursor: pointer;
+}
+
+.options button:hover {
+    background: #ddd;
+}
+

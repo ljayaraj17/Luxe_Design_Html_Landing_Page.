@@ -16,15 +16,16 @@
     <nav>
         <a href="#" onclick="goToShop(event)">Shop</a>
 
-        <a>About</a>
-        <a>Support</a>
+        <a href="#" onclick="goToAbout(event)">About</a>
+        <a href="#" onclick="toggleChat(event)">Support</a>
+
     </nav>
     <div class="search-box">
 	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="search-icon">
   	<path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
 	</svg>
 
-        <input type="text" placeholder="Search...">&nbsp;&nbsp;&nbsp;
+        <input type="text" placeholder="Search..." onkeyup="searchProducts()>&nbsp;&nbsp;&nbsp;
 	<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="cart-icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
 </svg>
@@ -33,12 +34,13 @@
     </div>
 
 </header>
-<section class="hero">
+<section class="hero" id="about">
     <div class="hero-text">
         <h1>Elevate Your <span>Workspace</span></h1>
         <p>
-            Premium design tools and ergonomic furniture for professionals.
-            Experience the difference of quality craftsmanship in every detail.
+            LuxeDesign creates premium workspace essentials that blend
+        modern aesthetics with ergonomic comfort. Our mission is to
+        help professionals work smarter, healthier, and in style.
         </p>
         <div class="buttons">
             <button class="btn primary">Explore Collection</button>
@@ -105,14 +107,72 @@
 	    <button class="btn primary">Shop Now</button>
         </div>
     </div>
+<div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+        LuxeDesign Support
+        <span class="close-chat" onclick="toggleChat()">×</span>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="bot-msg">
+            👋 Hi! How can we help you today?
+        </div>
+
+        <div class="options">
+            <button onclick="sendResponse('order')">Order Issue</button>
+            <button onclick="sendResponse('shipping')">Shipping</button>
+        </div>
+    </div>
+</div>
+
 </section>
 <script>
+function toggleChat(event) {
+    if (event) event.preventDefault();
+    const chat = document.getElementById("chatWidget");
+    chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+}
+
+function sendResponse(type) {
+    const chatBody = document.getElementById("chatBody");
+
+    const userMsg = document.createElement("div");
+    userMsg.className = "user-msg";
+
+    const botMsg = document.createElement("div");
+    botMsg.className = "bot-msg";
+
+    if (type === "order") {
+        userMsg.innerText = "I have an order issue";
+        botMsg.innerText = " Sorry about that! Please ensure your order ID is correct. Our team will reach out within 24 hours.";
+    }
+
+    if (type === "shipping") {
+        userMsg.innerText = "I have a shipping question";
+        botMsg.innerText = " Shipping usually takes 5–7 business days. International shipping may take longer.";
+    }
+
+   
+
+    chatBody.appendChild(userMsg);
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+
 function goToShop(event) {
     event.preventDefault();
     document.getElementById("shop").scrollIntoView({
         behavior: "smooth"
     });
 }
+function goToAbout(event) {
+    event.preventDefault();
+    document.getElementById("about").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
 </script>
 
 </body>
